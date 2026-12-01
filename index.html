@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Support - CloseContext for Jira</title><meta name="robots" content="index,follow"><style>body{font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#172b4d}h1{font-size:28px}h2{margin-top:32px;font-size:20px}a{color:#0c66e4}code{background:#f1f2f4;padding:1px 5px;border-radius:3px}nav a{margin-right:16px}table{border-collapse:collapse}td,th{border:1px solid #dfe1e6;padding:6px 10px;text-align:left}footer{margin-top:48px;color:#626f86;font-size:14px}</style></head><body><nav><a href="index.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms (EULA)</a></nav><h1>CloseContext for Jira - Support</h1>
+<p>CloseContext answers "can I close this?" for month-end close work in Jira: a green / amber / red verdict, every reason cited to the Jira work item or Confluence page it comes from.</p>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:alexisquiroga.consultor@gmail.com">alexisquiroga.consultor@gmail.com</a><br>Response target: within 2 business days (Monday-Friday, Europe/Madrid time).</p>
+<p>Please include your Jira site URL (<code>your-site.atlassian.net</code>), the work item key, what you expected and what happened. Do not send passwords, API tokens or financial data.</p>
+<h2>Security issues</h2>
+<p>Report vulnerabilities privately to <a href="mailto:alexisquiroga.consultor@gmail.com?subject=Security%20report">alexisquiroga.consultor@gmail.com</a> with the subject "Security report". We acknowledge within 2 business days and notify affected customers and Atlassian of any confirmed incident or critical vulnerability.</p>
+<h2>Quick start</h2>
+<ol>
+<li>Install the app from the Atlassian Marketplace into Jira (Confluence optional, for reading policy pages).</li>
+<li>Label close work items <code>close-control</code>; label close exceptions <code>close-exception</code> and link them to the control. A <em>signed</em> exception is one that is Done.</li>
+<li>Link the governing Confluence policy pages to the control as web links.</li>
+<li>Optional: store the reviewer, period and unreconciled difference in the Jira issue property <code>closecontext</code>:<br><code>{"period":"2026-11","reviewerAccountId":"&lt;accountId&gt;","varianceUSD":38500}</code></li>
+<li>Open the work item: the <em>CloseContext - can I close this?</em> panel shows the verdict. In Rovo chat, ask the <em>CloseContext</em> agent "What is blocking the November close in MEC?".</li>
+<li>Jira settings &rarr; Apps &rarr; <em>CloseContext settings</em>: materiality threshold, hard-close date and labels.</li>
+</ol>
+<h2>What the verdict checks</h2>
+<table><tr><th>Check</th><th>Level</th></tr>
+<tr><td>Open "blocked by" work item</td><td>red</td></tr><tr><td>Open sub-task</td><td>red</td></tr><tr><td>Linked close exception not signed</td><td>red</td></tr>
+<tr><td>Unreconciled difference above materiality without a signed exception</td><td>red</td></tr><tr><td>Preparer = reviewer (segregation of duties)</td><td>red</td></tr>
+<tr><td>Hard-close date passed and item still open</td><td>red</td></tr><tr><td>No owner / no reviewer / no policy linked / overdue / related item open</td><td>amber</td></tr></table>
+<h2>Good to know</h2>
+<ul><li>The verdict is a deterministic rule set. No AI model decides it.</li>
+<li>Every call runs as the person asking, so nobody sees more than they can already open in Jira and Confluence.</li>
+<li>Data stays on Atlassian's Forge platform: the app has no servers of its own and sends nothing to external hosts.</li>
+<li>Uninstalling the app removes its stored settings from Forge storage.</li></ul>
+<h2>Legal</h2><p><a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms (EULA)</a></p><footer>CloseContext for Jira is a third-party app. It is not made by, endorsed by or affiliated with Atlassian. Jira, Confluence and Rovo are trademarks of Atlassian. Last updated: 1 December 2026.</footer></body></html>
